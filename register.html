@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Notes App</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+
+            <h2>Create account</h2>
+            <p class="subtitle">Start organising your notes today</p>
+
+            <div class="error-msg" id="error-msg"></div>
+            <div class="success-msg" id="success-msg"></div>
+
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                       placeholder="Alice Smith">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email"
+                       placeholder="alice@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       placeholder="Minimum 8 characters">
+            </div>
+
+            <button class="form-submit" onclick="register()">
+                Create Account
+            </button>
+
+            <div class="auth-switch">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </div>
+
+        </div>
+    </div>
+
+   <script src="js/auth.js"></script>
+
+</body>
+</html>

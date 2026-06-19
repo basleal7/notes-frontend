@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="notes-layout">
+
+        <!-- Header -->
+        <header class="notes-header">
+            <div class="brand">📝 Notes App</div>
+            <div class="user-info">
+                <span id="user-name">Hello, User!</span>
+                <button class="logout-btn" onclick="logout()">
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="notes-main">
+
+            <!-- Toolbar -->
+            <div class="notes-toolbar">
+                <h2>My Notes</h2>
+                <div style="display:flex;gap:12px;align-items:center">
+                    <div class="filter-row">
+                        <button class="filter-btn active"
+                                onclick="filter('all', this)">
+                            All
+                        </button>
+                        <button class="filter-btn"
+                                onclick="filter('work', this)">
+                            Work
+                        </button>
+                        <button class="filter-btn"
+                                onclick="filter('personal', this)">
+                            Personal
+                        </button>
+                        <button class="filter-btn"
+                                onclick="filter('idea', this)">
+                            Ideas
+                        </button>
+                    </div>
+                    <button class="btn-primary"
+                            onclick="openModal()">
+                        + New Note
+                    </button>
+                </div>
+            </div>
+
+            <!-- Notes grid -->
+            <div class="notes-grid" id="notes-grid">
+                <!-- Sample notes — Phase 7 loads real ones -->
+                <div class="note-card pinned">
+                    <div class="note-pin">📌</div>
+                    <span class="note-tag tag-work">Work</span>
+                    <h3>Learn FastAPI</h3>
+                    <p>Build REST APIs with Python.
+                       Completed Phase 1-5!</p>
+                    <div class="note-actions">
+                        <button class="action-btn">Edit</button>
+                        <button class="action-btn delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="note-card">
+                    <span class="note-tag tag-personal">Personal</span>
+                    <h3>My first live API</h3>
+                    <p>Deployed my Notes Auth API
+                       to Render. It's live!</p>
+                    <div class="note-actions">
+                        <button class="action-btn">Edit</button>
+                        <button class="action-btn delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="note-card">
+                    <span class="note-tag tag-idea">Idea</span>
+                    <h3>Build full stack app</h3>
+                    <p>Connect this frontend
+                       to the FastAPI backend.</p>
+                    <div class="note-actions">
+                        <button class="action-btn">Edit</button>
+                        <button class="action-btn delete">Delete</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Create Note Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <h3>New Note</h3>
+
+            <div class="form-group">
+                <label>Title</label>
+                <input type="text" id="note-title"
+                       placeholder="Note title">
+            </div>
+
+            <div class="form-group">
+                <label>Content</label>
+                <textarea id="note-content"
+                          placeholder="Write your note..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Tag</label>
+                <select id="note-tag">
+                    <option value="other">Other</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="idea">Idea</option>
+                </select>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn-cancel"
+                        onclick="closeModal()">
+                    Cancel
+                </button>
+                <button class="btn-primary"
+                        onclick="createNote()">
+                    Save Note
+                </button>
+            </div>
+        </div>
+    </div>
+
+   <script src="js/notes.js"></script>
+
+</body>
+</html>
