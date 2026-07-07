@@ -28,13 +28,24 @@ async function loadUserInfo() {
             headers: { "Authorization": `Bearer ${token}` }
         })
         const user = await response.json()
+
+        // update header
         document.getElementById("user-name").textContent =
             `Hello, ${user.name}!`
+
+        // update greeting
+        const hour = new Date().getHours()
+        let timeGreeting = "Good morning"
+        if (hour >= 12 && hour < 17) timeGreeting = "Good afternoon"
+        if (hour >= 17) timeGreeting = "Good evening"
+
+        document.getElementById("greeting-text").textContent =
+            `${timeGreeting}, ${user.name}! Ready to take notes?`
+
     } catch (error) {
         console.error("Could not load user info")
     }
 }
-
 // ── Load all notes ────────────────────────────────────
 async function loadNotes() {
     const token = localStorage.getItem("token")

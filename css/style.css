@@ -1,4 +1,23 @@
-/* ── Reset & Base ──────────────────────────── */
+/* ── Import Font ───────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ── CSS Variables — easy to change colors ─────────── */
+:root {
+    --bg-primary:    #1B4332;
+    --bg-secondary:  #2D6A4F;
+    --bg-card:       #2D6A4F;
+    --bg-card-hover: #355E45;
+    --bg-input:      #1B4332;
+    --accent:        #40916C;
+    --accent-light:  #52B788;
+    --text-primary:  #FFFFFF;
+    --text-secondary:#B7E4C7;
+    --text-muted:    #74C69D;
+    --border:        #40916C40;
+    --shadow:        rgba(0,0,0,0.3);
+}
+
+/* ── Reset ─────────────────────────────────────────── */
 * {
     margin: 0;
     padding: 0;
@@ -6,61 +25,62 @@
 }
 
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #f8f9fa;
-    color: #1a1a2e;
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     line-height: 1.6;
+    min-height: 100vh;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
+a { text-decoration: none; color: inherit; }
 
-/* ── Buttons ───────────────────────────────── */
+/* ── Buttons ───────────────────────────────────────── */
 .btn-primary {
-    background-color: #1D9E75;
-    color: white;
-    padding: 10px 22px;
-    border-radius: 8px;
-    font-weight: 600;
+    background: var(--accent-light);
+    color: var(--bg-primary);
+    padding: 11px 24px;
+    border-radius: 12px;
+    font-weight: 700;
     font-size: 14px;
     border: none;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.2s;
     display: inline-block;
+    letter-spacing: 0.3px;
 }
 
 .btn-primary:hover {
-    background-color: #158a62;
+    background: #74C69D;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(82,183,136,0.3);
 }
 
 .btn-secondary {
-    background-color: white;
-    color: #1D9E75;
-    padding: 10px 22px;
-    border-radius: 8px;
+    background: transparent;
+    color: var(--accent-light);
+    padding: 11px 24px;
+    border-radius: 12px;
     font-weight: 600;
     font-size: 14px;
-    border: 2px solid #1D9E75;
+    border: 1.5px solid var(--accent-light);
     cursor: pointer;
     transition: all 0.2s;
     display: inline-block;
 }
 
 .btn-secondary:hover {
-    background-color: #1D9E75;
-    color: white;
+    background: var(--accent-light);
+    color: var(--bg-primary);
 }
 
-/* ── Navbar ────────────────────────────────── */
+/* ── Navbar ────────────────────────────────────────── */
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 40px;
-    background: white;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    padding: 18px 40px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -68,8 +88,9 @@ a {
 
 .nav-brand {
     font-size: 20px;
-    font-weight: 700;
-    color: #1D9E75;
+    font-weight: 800;
+    color: var(--accent-light);
+    letter-spacing: -0.5px;
 }
 
 .nav-links {
@@ -81,39 +102,45 @@ a {
 }
 
 .nav-links a:first-child {
-    color: #555;
+    color: var(--text-secondary);
 }
 
 .nav-links a:first-child:hover {
-    color: #1D9E75;
+    color: var(--text-primary);
 }
 
-/* ── Hero ──────────────────────────────────── */
+/* ── Hero ──────────────────────────────────────────── */
 .hero {
-    min-height: 80vh;
+    min-height: 85vh;
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
     padding: 60px 20px;
-    background: linear-gradient(135deg, #f0fdf8 0%, #e8f4fd 100%);
+    background: var(--bg-primary);
 }
 
 .hero-content h1 {
-    font-size: 48px;
+    font-size: 56px;
     font-weight: 800;
-    color: #1a1a2e;
+    color: var(--text-primary);
     margin-bottom: 20px;
-    line-height: 1.2;
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.hero-content h1 span {
+    color: var(--accent-light);
 }
 
 .hero-content p {
     font-size: 18px;
-    color: #555;
+    color: var(--text-secondary);
     margin-bottom: 36px;
     max-width: 480px;
     margin-left: auto;
     margin-right: auto;
+    line-height: 1.7;
 }
 
 .hero-buttons {
@@ -123,27 +150,28 @@ a {
     flex-wrap: wrap;
 }
 
-/* ── Features ──────────────────────────────── */
+/* ── Features ──────────────────────────────────────── */
 .features {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
+    gap: 20px;
     padding: 60px 40px;
     max-width: 900px;
     margin: 0 auto;
 }
 
 .feature-card {
-    background: white;
-    border-radius: 12px;
+    background: var(--bg-secondary);
+    border-radius: 16px;
     padding: 30px 24px;
     text-align: center;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-    transition: transform 0.2s;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, border-color 0.2s;
 }
 
 .feature-card:hover {
     transform: translateY(-4px);
+    border-color: var(--accent-light);
 }
 
 .feature-icon {
@@ -154,54 +182,56 @@ a {
 .feature-card h3 {
     font-size: 18px;
     margin-bottom: 8px;
-    color: #1a1a2e;
+    color: var(--text-primary);
+    font-weight: 700;
 }
 
 .feature-card p {
     font-size: 14px;
-    color: #777;
+    color: var(--text-secondary);
     line-height: 1.6;
 }
 
-/* ── Footer ────────────────────────────────── */
+/* ── Footer ────────────────────────────────────────── */
 .footer {
     text-align: center;
     padding: 24px;
-    color: #999;
+    color: var(--text-muted);
     font-size: 13px;
-    border-top: 1px solid #eee;
-    background: white;
+    border-top: 1px solid var(--border);
 }
 
-/* ── Auth Pages (login/register) ───────────── */
+/* ── Auth Pages ────────────────────────────────────── */
 .auth-container {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(135deg, #f0fdf8 0%, #e8f4fd 100%);
+    background: var(--bg-primary);
     padding: 20px;
 }
 
 .auth-card {
-    background: white;
-    border-radius: 16px;
-    padding: 40px;
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    padding: 44px 40px;
     width: 100%;
     max-width: 420px;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px var(--shadow);
 }
 
 .auth-card h2 {
-    font-size: 24px;
-    font-weight: 700;
-    color: #1a1a2e;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
     margin-bottom: 6px;
+    letter-spacing: -0.5px;
 }
 
 .auth-card .subtitle {
     font-size: 14px;
-    color: #777;
+    color: var(--text-secondary);
     margin-bottom: 28px;
 }
 
@@ -213,90 +243,103 @@ a {
     display: block;
     font-size: 13px;
     font-weight: 600;
-    color: #333;
+    color: var(--text-secondary);
     margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .form-group input {
     width: 100%;
-    padding: 11px 14px;
-    border: 1.5px solid #e0e0e0;
-    border-radius: 8px;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
     font-size: 14px;
-    color: #1a1a2e;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
     outline: none;
-    transition: border-color 0.2s;
-    background: #fafafa;
+    transition: all 0.2s;
+    background: var(--bg-input);
 }
 
 .form-group input:focus {
-    border-color: #1D9E75;
-    background: white;
+    border-color: var(--accent-light);
+    box-shadow: 0 0 0 3px rgba(82,183,136,0.15);
+}
+
+.form-group input::placeholder {
+    color: var(--text-muted);
 }
 
 .form-submit {
     width: 100%;
-    padding: 13px;
-    background: #1D9E75;
-    color: white;
+    padding: 14px;
+    background: var(--accent-light);
+    color: var(--bg-primary);
     border: none;
-    border-radius: 8px;
+    border-radius: 12px;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
     cursor: pointer;
     margin-top: 8px;
-    transition: background 0.2s;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
 }
 
 .form-submit:hover {
-    background: #158a62;
+    background: #74C69D;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(82,183,136,0.3);
 }
 
 .auth-switch {
     text-align: center;
-    margin-top: 20px;
+    margin-top: 22px;
     font-size: 13px;
-    color: #777;
+    color: var(--text-secondary);
 }
 
 .auth-switch a {
-    color: #1D9E75;
-    font-weight: 600;
+    color: var(--accent-light);
+    font-weight: 700;
 }
 
 .error-msg {
-    background: #fcebeb;
-    color: #c0392b;
+    background: rgba(239,68,68,0.15);
+    color: #FCA5A5;
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
     margin-bottom: 16px;
     display: none;
+    border: 1px solid rgba(239,68,68,0.3);
 }
 
 .success-msg {
-    background: #e1f5ee;
-    color: #085041;
+    background: rgba(52,183,136,0.15);
+    color: var(--accent-light);
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
     margin-bottom: 16px;
     display: none;
+    border: 1px solid var(--border);
 }
 
-/* ── Notes Page ────────────────────────────── */
+/* ── Notes Layout ──────────────────────────────────── */
 .notes-layout {
     min-height: 100vh;
-    background: #f8f9fa;
+    background: var(--bg-primary);
 }
 
 .notes-header {
-    background: white;
+    background: var(--bg-secondary);
     padding: 16px 32px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -304,8 +347,9 @@ a {
 
 .notes-header .brand {
     font-size: 18px;
-    font-weight: 700;
-    color: #1D9E75;
+    font-weight: 800;
+    color: var(--accent-light);
+    letter-spacing: -0.3px;
 }
 
 .notes-header .user-info {
@@ -313,31 +357,51 @@ a {
     align-items: center;
     gap: 16px;
     font-size: 14px;
-    color: #555;
+    color: var(--text-secondary);
 }
 
 .logout-btn {
-    background: none;
-    border: 1.5px solid #ddd;
+    background: transparent;
+    border: 1.5px solid var(--border);
     padding: 7px 16px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 13px;
+    font-family: 'Inter', sans-serif;
     cursor: pointer;
-    color: #555;
+    color: var(--text-secondary);
     transition: all 0.2s;
 }
 
 .logout-btn:hover {
-    border-color: #c0392b;
-    color: #c0392b;
+    border-color: #FCA5A5;
+    color: #FCA5A5;
 }
 
 .notes-main {
-    max-width: 860px;
+    max-width: 920px;
     margin: 0 auto;
     padding: 32px 20px;
 }
 
+/* ── Greeting section ──────────────────────────────── */
+.greeting {
+    margin-bottom: 28px;
+}
+
+.greeting h2 {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -1px;
+    margin-bottom: 4px;
+}
+
+.greeting p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* ── Toolbar ───────────────────────────────────────── */
 .notes-toolbar {
     display: flex;
     justify-content: space-between;
@@ -347,11 +411,6 @@ a {
     gap: 12px;
 }
 
-.notes-toolbar h2 {
-    font-size: 22px;
-    font-weight: 700;
-}
-
 .filter-row {
     display: flex;
     gap: 8px;
@@ -359,84 +418,90 @@ a {
 }
 
 .filter-btn {
-    padding: 6px 14px;
+    padding: 8px 18px;
     border-radius: 20px;
-    border: 1.5px solid #ddd;
-    background: white;
+    border: 1.5px solid var(--border);
+    background: transparent;
     font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
     cursor: pointer;
     transition: all 0.2s;
-    color: #555;
+    color: var(--text-secondary);
 }
 
 .filter-btn:hover,
 .filter-btn.active {
-    border-color: #1D9E75;
-    color: #1D9E75;
-    background: #f0fdf8;
+    border-color: var(--accent-light);
+    color: var(--accent-light);
+    background: rgba(82,183,136,0.1);
 }
 
+/* ── Notes Grid ────────────────────────────────────── */
 .notes-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
     gap: 16px;
 }
 
+/* ── Note Card ─────────────────────────────────────── */
 .note-card {
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    border: 1.5px solid #f0f0f0;
-    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 22px;
+    border: 1px solid var(--border);
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
     position: relative;
+    cursor: pointer;
 }
 
 .note-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    transform: translateY(-3px);
+    border-color: var(--accent-light);
+    box-shadow: 0 8px 32px var(--shadow);
 }
 
 .note-card.pinned {
-    border-color: #1D9E75;
-    background: #f0fdf8;
+    border-color: var(--accent-light);
+    background: var(--bg-card-hover);
 }
 
 .note-pin {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 14px;
+    right: 14px;
     font-size: 16px;
 }
 
 .note-tag {
     display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 12px;
     border-radius: 20px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.8px;
 }
 
-.tag-work     { background: #eeedfe; color: #3c3489; }
-.tag-personal { background: #e1f5ee; color: #085041; }
-.tag-idea     { background: #faeeda; color: #633806; }
-.tag-other    { background: #f0f0f0; color: #555555; }
+.tag-work     { background: rgba(99,102,241,0.2);  color: #A5B4FC; }
+.tag-personal { background: rgba(82,183,136,0.2);  color: #6EE7B7; }
+.tag-idea     { background: rgba(251,191,36,0.2);  color: #FCD34D; }
+.tag-other    { background: rgba(255,255,255,0.1); color: #D1FAE5; }
 
 .note-card h3 {
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 8px;
-    color: #1a1a2e;
+    color: var(--text-primary);
+    letter-spacing: -0.2px;
 }
 
 .note-card p {
     font-size: 13px;
-    color: #777;
+    color: var(--text-secondary);
     line-height: 1.6;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .note-actions {
@@ -445,53 +510,58 @@ a {
 }
 
 .action-btn {
-    padding: 5px 12px;
-    border-radius: 6px;
+    padding: 6px 14px;
+    border-radius: 8px;
     font-size: 12px;
-    border: 1.5px solid #ddd;
-    background: white;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    border: 1px solid var(--border);
+    background: transparent;
     cursor: pointer;
     transition: all 0.2s;
-    color: #555;
+    color: var(--text-secondary);
 }
 
 .action-btn:hover {
-    border-color: #1D9E75;
-    color: #1D9E75;
+    border-color: var(--accent-light);
+    color: var(--accent-light);
 }
 
 .action-btn.delete:hover {
-    border-color: #c0392b;
-    color: #c0392b;
+    border-color: #FCA5A5;
+    color: #FCA5A5;
 }
 
+/* ── Empty State ───────────────────────────────────── */
 .empty-state {
     text-align: center;
-    padding: 60px 20px;
-    color: #aaa;
+    padding: 80px 20px;
+    color: var(--text-muted);
 }
 
 .empty-state .empty-icon {
-    font-size: 48px;
-    margin-bottom: 14px;
+    font-size: 56px;
+    margin-bottom: 16px;
+    opacity: 0.6;
 }
 
 .empty-state p {
-    font-size: 15px;
-    margin-bottom: 20px;
+    font-size: 16px;
+    margin-bottom: 24px;
+    color: var(--text-secondary);
 }
 
-/* ── Modal (Create Note) ───────────────────── */
+/* ── Modal ─────────────────────────────────────────── */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.4);
-    display: flex;
+    background: rgba(0,0,0,0.6);
+    display: none;
     align-items: center;
     justify-content: center;
     z-index: 200;
-    display: none;
     padding: 20px;
+    backdrop-filter: blur(4px);
 }
 
 .modal-overlay.open {
@@ -499,43 +569,49 @@ a {
 }
 
 .modal {
-    background: white;
-    border-radius: 16px;
+    background: var(--bg-secondary);
+    border-radius: 20px;
     padding: 32px;
     width: 100%;
     max-width: 480px;
-    box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+    border: 1px solid var(--border);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
 }
 
 .modal h3 {
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 800;
     margin-bottom: 20px;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
 }
 
-.modal select {
+.modal select,
+.modal textarea {
     width: 100%;
-    padding: 11px 14px;
-    border: 1.5px solid #e0e0e0;
-    border-radius: 8px;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
     font-size: 14px;
-    color: #1a1a2e;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary);
     outline: none;
-    background: #fafafa;
+    background: var(--bg-input);
+    transition: border-color 0.2s;
+}
+
+.modal select:focus,
+.modal textarea:focus {
+    border-color: var(--accent-light);
+}
+
+.modal select option {
+    background: var(--bg-secondary);
 }
 
 .modal textarea {
-    width: 100%;
-    padding: 11px 14px;
-    border: 1.5px solid #e0e0e0;
-    border-radius: 8px;
-    font-size: 14px;
-    color: #1a1a2e;
-    outline: none;
     resize: vertical;
     min-height: 100px;
-    font-family: inherit;
-    background: #fafafa;
 }
 
 .modal-buttons {
@@ -547,18 +623,27 @@ a {
 
 .btn-cancel {
     padding: 10px 20px;
-    border: 1.5px solid #ddd;
-    border-radius: 8px;
-    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
     font-size: 14px;
+    font-family: 'Inter', sans-serif;
     cursor: pointer;
-    color: #555;
+    color: var(--text-secondary);
+    transition: all 0.2s;
 }
 
-/* ── Responsive ────────────────────────────── */
+.btn-cancel:hover {
+    border-color: var(--text-secondary);
+    color: var(--text-primary);
+}
+
+/* ── Responsive ────────────────────────────────────── */
 @media (max-width: 600px) {
-    .hero-content h1 { font-size: 32px; }
+    .hero-content h1 { font-size: 36px; letter-spacing: -1px; }
     .navbar { padding: 14px 20px; }
     .features { padding: 40px 20px; }
     .notes-header { padding: 14px 20px; }
+    .notes-main { padding: 24px 16px; }
+    .auth-card { padding: 32px 24px; }
 }
